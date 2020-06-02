@@ -23,8 +23,11 @@
     DEALINGS IN THE SOFTWARE.
 */
 
+#include <string>
+
 #include "Corrade/Containers/ArrayViewStl.h"
 #include "Corrade/Containers/PointerStl.h"
+#include "Corrade/Containers/StringStl.h"
 #include "Corrade/Containers/ReferenceStl.h"
 
 using namespace Corrade;
@@ -49,6 +52,17 @@ std::unique_ptr<int> c = Containers::pointer<int>(12);
 auto d = Containers::pointer(std::unique_ptr<int>{new int{5}});
         // d is Containers::Pointer<int>
 /* [Pointer] */
+}
+
+{
+/* [StringView] */
+using namespace Containers::Literals;
+
+std::string a = "Hello\0world!"_s;
+
+Containers::MutableStringView b = a;
+b[5] = ' ';
+/* [StringView] */
 }
 
 {
