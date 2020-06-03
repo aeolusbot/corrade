@@ -66,6 +66,13 @@ b[5] = ' ';
 }
 
 {
+/* [String] */
+std::string a = "Hello world!";
+Containers::String b = a.substr(5);
+/* [String] */
+}
+
+{
 /* [Reference] */
 int a = 1337;
 Containers::Reference<int> b = a;
