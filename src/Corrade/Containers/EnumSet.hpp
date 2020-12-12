@@ -55,6 +55,8 @@ The usage would then be straightforward:
 
 @attention This function assumes that the recognized values have unique bits
     set. The output is undefined if more than one value share the same bit.
+
+@see @ref bigEnumSetDebugOutput()
 */
 template<class T, typename std::underlying_type<T>::type fullValue> Utility::Debug& enumSetDebugOutput(Utility::Debug& debug, EnumSet<T, fullValue> value, const char* empty, std::initializer_list<T> enums) {
     /* Print the empty value in case there is nothing */
