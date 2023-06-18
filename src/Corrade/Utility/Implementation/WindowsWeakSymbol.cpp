@@ -32,11 +32,13 @@
 #define VC_EXTRALEAN
 #include <windows.h>
 
+#include "Corrade/Utility/configure.h"
+
 namespace Corrade { namespace Utility { namespace Implementation {
 
 void* windowsWeakSymbol(const char* name, void* backup) {
     /* FARPROC?! I want either a function pointer or a variable pointer */
-    void* address = reinterpret_cast<void*>(GetProcAddress(GetModuleHandleA(nullptr), name));
+    void* address = reinterpret_cast<void*>(GetProcAddress(GetModuleHandleA(WINDOWS_WEAK_SYMBOL_DLL_NAME), name));
     /* This shouldn't fail, except in Python, where it's a sad, sad misery. */
     if(!address) {
         std::fprintf(stderr, "Cannot query global symbol %s and make it unique\n"
