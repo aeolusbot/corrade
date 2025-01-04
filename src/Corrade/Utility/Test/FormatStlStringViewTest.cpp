@@ -24,9 +24,14 @@
     DEALINGS IN THE SOFTWARE.
 */
 
+#include "Corrade/Containers/ScopeGuard.h"
 #include "Corrade/Containers/String.h"
 #include "Corrade/TestSuite/Tester.h"
+#include "Corrade/TestSuite/Compare/FileToString.h"
 #include "Corrade/Utility/FormatStlStringView.h"
+#include "Corrade/Utility/Path.h"
+
+#include "configure.h"
 
 namespace Corrade { namespace Utility { namespace Test { namespace {
 
@@ -35,11 +40,15 @@ struct FormatStlStringViewTest: TestSuite::Tester {
 
     void test();
     void testEmpty();
+
+    void file();
 };
 
 FormatStlStringViewTest::FormatStlStringViewTest() {
     addTests({&FormatStlStringViewTest::test,
-              &FormatStlStringViewTest::testEmpty});
+              &FormatStlStringViewTest::testEmpty,
+
+              &FormatStlStringViewTest::file});
 }
 
 using namespace Containers::Literals;
@@ -55,6 +64,23 @@ void FormatStlStringViewTest::test() {
 void FormatStlStringViewTest::testEmpty() {
     /* Empty string view should not cause any issues with data access */
     CORRADE_COMPARE(format("hello{}!", std::string_view{}), "hello!");
+}
+
+void FormatStlStringViewTest::file() {
+    Containers::String filename = Path::join(FORMAT_WRITE_TEST_DIR, "format-stl-view.txt");
+    CORRADE_VERIFY(Path::make(FORMAT_WRITE_TEST_DIR));
+    if(Path::exists(filename))
+        CORRADE_VERIFY(Path::remove(filename));
+
+    {
+        FILE* f = std::fopen(filename.data(), "w");
+        CORRADE_VERIFY(f);
+        Containers::ScopeGuard e{f, fclose};
+        formatInto(f, "A {} {} {}", "string", std::string_view{"file"}, 27);
+    }
+    CORRADE_COMPARE_AS(filename,
+        "A string file 27",
+        TestSuite::Compare::FileToString);
 }
 
 }}}}
